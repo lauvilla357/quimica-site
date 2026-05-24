@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">Publicado el {{ .Date.Format "02/01/2006" }} 
+    {{ with .Params.categorias }} · Categorías: 
+        {{ range . }}<a href="{{ "/categorias/" | relURL }}{{ . | urlize }}">{{ . }}</a> {{ end }}
+    {{ end }}</p>
+    <div class="content">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}

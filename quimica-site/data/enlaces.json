@@ -1,0 +1,24 @@
+{
+  "enlaces": [
+    {
+      "titulo": "Wikipedia: Química",
+      "url": "https://es.wikipedia.org/wiki/Qu%C3%ADmica",
+      "descripcion": "Artículo enciclopédico completo."
+    },
+    {
+      "titulo": "RSEQ - Real Sociedad Española de Química",
+      "url": "https://rseq.org/",
+      "descripcion": "Sociedad científica con recursos didácticos."
+    },
+    {
+      "titulo": "AIChE - American Institute of Chemical Engineers",
+      "url": "https://www.aiche.org/",
+      "descripcion": "Principal asociación mundial de ingenieros químicos."
+    },
+    {
+      "titulo": "AAIQ - Asociación Argentina de Ingenieros Químicos",
+      "url": "https://aaiq.org.ar/",
+      "descripcion": "Representa a los ingenieros químicos en Argentina."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section>
+    <h2>Bienvenido al portal de Química e Ingeniería Química</h2>
+    <p>Encontrarás artículos organizados por categorías, noticias del sector y enlaces de interés.</p>
+</section>
+
+<section>
+    <h3>Últimos artículos</h3>
+    <ul>
+    {{ range first 5 (where .Site.RegularPages "Section" "articulos") }}
+        <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <small>{{ .Date.Format "02/01/2006" }}</small>
+            {{ with .Params.resumen }}<p>{{ . }}</p>{{ end }}
+        </li>
+    {{ end }}
+    </ul>
+    <p><a href="/articulos/">Ver todos los artículos</a></p>
+</section>
+
+<section>
+    <h3>Últimas noticias</h3>
+    <ul>
+    {{ range first 3 (where .Site.RegularPages "Section" "noticias") }}
+        <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a> – {{ .Date.Format "02/01/2006" }}
+        </li>
+    {{ end }}
+    </ul>
+    <p><a href="/noticias/">Todas las noticias</a></p>
+</section>
+
+<section>
+    <h3>Categorías</h3>
+    <ul>
+    {{ range $nombre, $taxonomia := .Site.Taxonomies.categorias }}
+        <li><a href="{{ "/categorias/" | relURL }}{{ $nombre | urlize }}">{{ $nombre }}</a> ({{ len $taxonomia }})</li>
+    {{ end }}
+    </ul>
+</section>
+{{ end }}

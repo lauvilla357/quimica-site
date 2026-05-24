@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+  command = "hugo --minify --gc"
+
+[build.environment]
+  HUGO_VERSION = "0.125.0"  # Ajustar a la versión que uses
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200

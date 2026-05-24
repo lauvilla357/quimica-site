@@ -1,0 +1,41 @@
+backend:
+  name: git-gateway
+  branch: main  # o master, según tu rama
+
+media_folder: "static/uploads"  # donde se guardan las imágenes subidas
+public_folder: "/uploads"
+
+collections:
+  - name: "articulos"
+    label: "Artículos"
+    folder: "content/articulos"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Categorías", name: "categorias", widget: "list", default: []}
+      - {label: "Resumen", name: "resumen", widget: "string", required: false}
+      - {label: "Contenido", name: "body", widget: "markdown"}
+
+  - name: "noticias"
+    label: "Noticias"
+    folder: "content/noticias"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Contenido", name: "body", widget: "markdown"}
+
+  - name: "enlaces"
+    label: "Enlaces Destacados"
+    file: "data/enlaces.json"
+    fields:
+      - name: enlaces
+        label: Enlaces
+        widget: list
+        fields:
+          - {label: "Título", name: "titulo", widget: "string"}
+          - {label: "URL", name: "url", widget: "string"}
+          - {label: "Descripción", name: "descripcion", widget: "text"}

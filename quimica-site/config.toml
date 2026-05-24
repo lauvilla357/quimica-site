@@ -1,0 +1,38 @@
+baseURL = "/"
+languageCode = "es-AR"
+title = "Química e Ingeniería Química"
+theme = ""  # usamos layouts propios, no un tema externo
+
+[params]
+  description = "Portal educativo sobre química e ingeniería química"
+  autor = "Equipo QIQ"
+
+# Taxonomía para categorías
+[taxonomies]
+  categoria = "categorias"
+
+[menu]
+  [[menu.principal]]
+    name = "Inicio"
+    url = "/"
+    weight = 1
+  [[menu.principal]]
+    name = "Artículos"
+    url = "/articulos/"
+    weight = 2
+  [[menu.principal]]
+    name = "Noticias"
+    url = "/noticias/"
+    weight = 3
+  [[menu.principal]]
+    name = "Enlaces"
+    url = "/enlaces/"
+    weight = 4
+  [[menu.principal]]
+    name = "Admin"
+    url = "/admin/"
+    weight = 5
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
